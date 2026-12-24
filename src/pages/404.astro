@@ -1,0 +1,21 @@
+---
+// Cloudflare Pages serves 404.html with a real 404 status for unknown URLs.
+// Without this file it falls back to the homepage with a 200 (soft 404).
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Hero from "../components/Hero.astro";
+---
+
+<BaseLayout
+  title="Page not found"
+  description="The page you are looking for does not exist or has moved."
+  noindex
+>
+  <Hero
+    eyebrow="404"
+    title="Page not found."
+    subtitle="The page you are looking for does not exist or has moved."
+  >
+    <a slot="actions" href="/" class="btn btn-on-dark">Back to home</a>
+    <a slot="actions" href="/contact/" class="btn btn-outline-light">Contact us</a>
+  </Hero>
+</BaseLayout>

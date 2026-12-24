@@ -17,7 +17,7 @@ export const businesses: Business[] = [
     kicker: "Permanent capital",
     description:
       "We identify minority-interest opportunities in high-quality businesses with strong management teams and significant long-term growth potential, primarily in Indonesian companies. Our goal is to compound capital at more than 20% annually.",
-    href: "/investments",
+    href: "/investments/",
     external: false,
     cta: "Explore our portfolio",
   },

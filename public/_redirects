@@ -1,0 +1,5 @@
+# Legacy URLs from previous versions of the site
+/home /  301
+/home/ /  301
+/index.php /  301
+/sitemap.xml /sitemap-index.xml  301

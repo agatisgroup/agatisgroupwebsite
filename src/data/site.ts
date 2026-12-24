@@ -25,10 +25,10 @@ export const nav: NavItem[] = [
   { label: "Home", href: "/" },
   {
     label: "Our Investments",
-    href: "/investments",
+    href: "/investments/",
     children: [
-      { label: "Public Companies", href: "/investments/public-companies" },
-      { label: "Private Companies", href: "/investments/private-companies" },
+      { label: "Public Companies", href: "/investments/public-companies/" },
+      { label: "Private Companies", href: "/investments/private-companies/" },
     ],
   },
   {
@@ -36,7 +36,7 @@ export const nav: NavItem[] = [
     href: "https://agatisgroup.substack.com",
     external: true,
   },
-  { label: "Contact", href: "/contact" },
+  { label: "Contact", href: "/contact/" },
 ];
 
 export const contact = {

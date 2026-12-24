@@ -9,12 +9,15 @@ interface Props {
   description?: string;
   /** Path to OG image relative to site root */
   image?: string;
+  /** Keep the page out of search results (also drops the canonical tag) */
+  noindex?: boolean;
 }
 
 const {
   title,
   description = site.description,
   image = "/og-image.png",
+  noindex = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
@@ -34,7 +37,13 @@ const ogImage = new URL(image, Astro.site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {
+      noindex ? (
+        <meta name="robots" content="noindex" />
+      ) : (
+        <link rel="canonical" href={canonical} />
+      )
+    }
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
