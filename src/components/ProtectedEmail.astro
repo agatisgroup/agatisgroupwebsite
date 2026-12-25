@@ -7,13 +7,13 @@
  * Mark the element that should show the address with `data-email-text`.
  */
 import { contact } from "../data/site";
-import { encodeEmail } from "../lib/email";
+import { scramble } from "../lib/scramble";
 
 interface Props {
   class?: string;
 }
 const { class: className } = Astro.props;
-const encoded = encodeEmail(`${contact.emailUser}@${contact.emailDomain}`);
+const encoded = scramble(`${contact.emailUser}@${contact.emailDomain}`);
 ---
 
 <button type="button" data-protected-email={encoded} class={className}>
@@ -21,13 +21,13 @@ const encoded = encodeEmail(`${contact.emailUser}@${contact.emailDomain}`);
 </button>
 
 <script>
-  import { decodeEmail } from "../lib/email";
+  import { unscramble } from "../lib/scramble";
 
   document
     .querySelectorAll<HTMLButtonElement>("[data-protected-email]")
     .forEach((button) => {
       button.addEventListener("click", () => {
-        const email = decodeEmail(button.dataset.protectedEmail!);
+        const email = unscramble(button.dataset.protectedEmail!);
         const link = document.createElement("a");
         link.href = `mailto:${email}`;
         link.className = button.className;

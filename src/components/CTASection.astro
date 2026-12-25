@@ -1,5 +1,5 @@
 ---
-import { contact } from "../data/site";
+import ProtectedWhatsApp from "./ProtectedWhatsApp.astro";
 interface Props {
   title?: string;
   subtitle?: string;
@@ -34,14 +34,9 @@ const {
         <p class="mt-5 max-w-xl text-cream/75">{subtitle}</p>
         <div class="mt-9 flex flex-wrap gap-3">
           <a href="/contact/" class="btn btn-on-dark px-6 py-3">Contact us</a>
-          <a
-            href={contact.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn-outline-light px-6 py-3"
-          >
+          <ProtectedWhatsApp class="btn btn-outline-light cursor-pointer px-6 py-3">
             Message on WhatsApp
-          </a>
+          </ProtectedWhatsApp>
         </div>
       </div>
     </div>

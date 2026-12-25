@@ -2,7 +2,7 @@
 import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { site, contact } from "../data/site";
+import { site } from "../data/site";
 
 interface Props {
   title?: string;
@@ -76,7 +76,6 @@ const ogImage = new URL(image, Astro.site).toString();
         url: site.url,
         logo: `${site.url}/og-image.png`,
         description: site.description,
-        telephone: contact.phoneRaw,
         address: {
           "@type": "PostalAddress",
           addressCountry: "ID",
