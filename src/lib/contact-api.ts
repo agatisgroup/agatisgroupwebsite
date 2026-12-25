@@ -60,6 +60,8 @@ async function getToken(
         action,
         appearance: "interaction-only",
         size: "flexible",
+        // The site has no dark mode, so don't follow the device theme
+        theme: "light",
         retry: "never",
         callback: resolve,
         "before-interactive-callback": onInteractive,
