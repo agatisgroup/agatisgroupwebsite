@@ -58,7 +58,7 @@ Logos in `public/` were derived from the source kit at `H:\My Drive\# AGATIS Gro
 ## Deployment
 
 - Hosted on **Cloudflare Pages** (project `agatisgroupwebsite`), Git-connected. Every push to `master` auto-builds (`npm run build`) and deploys. No manual step.
-- **Node is pinned to 22 via `.nvmrc`**: Astro 7 requires Node >=22.12.0, so a Node 20 build environment fails. Do not lower it.
+- **Node is pinned to 22 via `.nvmrc`**: Astro 7.5 requires Node >=22.23.4, so older build environments fail. Do not lower it.
 - Live at `www.agatisgroup.com` (canonical) and apex `agatisgroup.com`. DNS and SSL are managed by Cloudflare (the zone is already on Cloudflare). Temp URL: `agatisgroupwebsite.pages.dev`.
 - Do NOT touch the `agatisgroup.com` MX records: email runs on Cloudflare Email Routing, separate from the web records.
 - Remote: `origin` → https://github.com/agatisgroup/agatisgroupwebsite (public, branch `master`). Push with `git push`.
