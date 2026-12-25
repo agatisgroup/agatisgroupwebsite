@@ -18,6 +18,8 @@ export type NavItem = {
   label: string;
   href: string;
   external?: boolean;
+  /** Leave out of the header, where a button already links to the same page */
+  footerOnly?: boolean;
   children?: NavItem[];
 };
 
@@ -36,7 +38,7 @@ export const nav: NavItem[] = [
     href: "https://agatisgroup.substack.com",
     external: true,
   },
-  { label: "Contact", href: "/contact/" },
+  { label: "Contact", href: "/contact/", footerOnly: true },
 ];
 
 /**
