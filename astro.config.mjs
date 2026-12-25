@@ -9,5 +9,7 @@ export default defineConfig({
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
+    // Contact API, run locally with `npm run dev:api`
+    server: { proxy: { '/api': 'http://localhost:8787' } },
   },
 });

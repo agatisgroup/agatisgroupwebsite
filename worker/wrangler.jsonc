@@ -1,0 +1,24 @@
+{
+  // Contact API for the website. Deployed separately from the Pages site:
+  //   npx wrangler deploy -c worker/wrangler.jsonc
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/packages/wrangler/config-schema.json",
+  "name": "agatisgroup-contact-api",
+  "main": "index.ts",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "www.agatisgroup.com/api/*", "zone_name": "agatisgroup.com" }],
+  "observability": { "enabled": true },
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["website@agatisgroup.com"] }
+  ],
+  "ratelimits": [
+    { "name": "CONTACT_LIMIT", "namespace_id": "7301", "simple": { "limit": 3, "period": 60 } },
+    { "name": "WHATSAPP_LIMIT", "namespace_id": "7302", "simple": { "limit": 5, "period": 60 } }
+  ],
+  "vars": { "ALLOWED_ORIGIN": "https://www.agatisgroup.com" }
+  // Secrets, never written here because this repo is public:
+  //   TURNSTILE_SECRET_KEY  secret for the Turnstile widget
+  //   CONTACT_TO            inbox for enquiries (a verified Email Routing address)
+  //   WHATSAPP_NUMBER       country code first, digits only
+}

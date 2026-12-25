@@ -39,14 +39,12 @@ export const nav: NavItem[] = [
   { label: "Contact", href: "/contact/" },
 ];
 
-export const contact = {
-  // Kept in parts because this repo is public and gets scraped too. Only render
-  // these through ProtectedEmail.astro and ProtectedWhatsApp.astro.
-  emailUser: "reynaldi",
-  emailDomain: "agatisgroup.com",
-  /** Country code first, no plus sign or leading zero */
-  whatsappParts: ["62", "851", "7436", "3307"],
-} as const;
+/**
+ * Public key of the Turnstile bot check (the matching secret lives in the
+ * Worker). The inbox address and WhatsApp number are Worker secrets too: see
+ * worker/wrangler.jsonc. Never add them here, this repo is public.
+ */
+export const turnstileSitekey = "0x4AAAAAAHBn-dxIqkR4Zt_K";
 
 export type SocialLink = {
   label: string;

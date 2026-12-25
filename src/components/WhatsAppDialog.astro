@@ -1,0 +1,88 @@
+---
+/**
+ * Shared dialog behind every WhatsAppButton. The chat opens from a real link,
+ * because browsers block pop-ups that open after a delay.
+ */
+---
+
+<dialog
+  data-whatsapp-dialog
+  aria-labelledby="whatsapp-title"
+  class="m-auto w-[calc(100%-2.5rem)] max-w-md rounded-3xl bg-white p-7 text-ink shadow-[var(--shadow-card-hover)] backdrop:bg-brand-darker/60 sm:p-8"
+>
+  <h2 id="whatsapp-title" class="font-serif text-2xl">Message us on WhatsApp</h2>
+  <p data-status role="status" class="mt-3 text-ink-soft"></p>
+  <div data-check class="mt-4 empty:hidden"></div>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a
+      data-open
+      target="_blank"
+      rel="noopener noreferrer"
+      class="btn btn-primary"
+      hidden>Open WhatsApp</a
+    >
+    <button type="button" data-retry class="btn btn-primary cursor-pointer" hidden>
+      Try again
+    </button>
+    <button type="button" data-close class="btn btn-ghost cursor-pointer">
+      Close
+    </button>
+  </div>
+</dialog>
+
+<script>
+  import { callContactApi, errorMessage } from "../lib/contact-api";
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-whatsapp-dialog]")!;
+  const status = dialog.querySelector<HTMLElement>("[data-status]")!;
+  const check = dialog.querySelector<HTMLElement>("[data-check]")!;
+  const open = dialog.querySelector<HTMLAnchorElement>("[data-open]")!;
+  const retry = dialog.querySelector<HTMLButtonElement>("[data-retry]")!;
+  let checking = false;
+
+  const verify = async () => {
+    // Keep the link once it's there, so later clicks skip the check
+    if (checking || open.href) return;
+    checking = true;
+    retry.hidden = true;
+    status.textContent = "Checking that you're not a bot...";
+    try {
+      const { url } = await callContactApi<{ url: string }>(
+        "whatsapp",
+        {},
+        check,
+        () => (status.textContent = "Please complete the quick check below.")
+      );
+      open.href = url;
+      open.hidden = false;
+      status.textContent = "All set. This opens a chat with our team.";
+      if (dialog.open) open.focus();
+    } catch (error) {
+      status.textContent = errorMessage(error);
+      retry.hidden = false;
+    } finally {
+      checking = false;
+    }
+  };
+
+  document.querySelectorAll("[data-whatsapp]").forEach((button) =>
+    button.addEventListener("click", () => {
+      dialog.showModal();
+      verify();
+    })
+  );
+  retry.addEventListener("click", verify);
+  open.addEventListener("click", () => dialog.close());
+  dialog.querySelector("[data-close]")!.addEventListener("click", () => dialog.close());
+  // A click on the backdrop lands on the dialog element itself
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const inside =
+      event.clientX >= box.left &&
+      event.clientX <= box.right &&
+      event.clientY >= box.top &&
+      event.clientY <= box.bottom;
+    if (!inside) dialog.close();
+  });
+</script>

@@ -1,6 +1,5 @@
 ---
-import ProtectedEmail from "./ProtectedEmail.astro";
-import ProtectedWhatsApp from "./ProtectedWhatsApp.astro";
+import WhatsAppButton from "./WhatsAppButton.astro";
 import { site, nav, socials } from "../data/site";
 const year = new Date().getFullYear();
 ---
@@ -62,20 +61,19 @@ const year = new Date().getFullYear();
         </h3>
         <ul class="mt-5 space-y-3 text-sm">
           <li>
-            <ProtectedEmail
-              class="cursor-pointer text-cream/75 transition-colors hover:text-white"
+            <a
+              href="/contact/"
+              class="text-cream/75 transition-colors hover:text-white"
             >
-              <span data-email-text
-                >Show email address<noscript> (needs JavaScript)</noscript></span
-              >
-            </ProtectedEmail>
+              Send us a message
+            </a>
           </li>
           <li>
-            <ProtectedWhatsApp
-              class="cursor-pointer text-cream/75 transition-colors hover:text-white"
+            <WhatsAppButton
+              class="text-cream/75 transition-colors hover:text-white"
             >
               Message on WhatsApp<noscript> (needs JavaScript)</noscript>
-            </ProtectedWhatsApp>
+            </WhatsAppButton>
           </li>
         </ul>
 

@@ -12,6 +12,8 @@ Website for **Agatis Group (PT Agatis Investama Abadi)**, an Indonesia-focused i
 npm run dev       # Dev server with HMR at http://localhost:4321
 npm run build     # Static production build → dist/ (also generates sitemap)
 npm run preview   # Serve the built dist/ locally
+npm run dev:api   # Contact API at :8787 (dev server proxies /api to it)
+npm run deploy:api  # Deploy the contact API Worker (NOT done by git push)
 ```
 
 There is no test suite or linter configured. The build is the verification gate: `npm run build` type-checks `.astro` files and fails on broken references.
@@ -24,7 +26,7 @@ Astro 7 (static output) + **Tailwind CSS v4** (via `@tailwindcss/vite`, no `tail
 
 **Content is data-driven.** All copy and portfolio data lives in `src/data/*.ts` as typed objects/arrays, rendered by presentational components. To change wording, holdings, nav, or contact details, edit `src/data`, not the markup.
 
-- `src/data/site.ts`: company facts, `nav` (drives both header & footer + mobile menu), `contact`, `socials` (with inline SVG icon paths). The email and WhatsApp number are stored in parts and must only be rendered through `ProtectedEmail.astro` (click to reveal) and `ProtectedWhatsApp.astro` (click opens the chat), which scramble them in the HTML. Never put either in plain text, a `mailto:`/`wa.me` link in markup, or JSON-LD: spam bots harvest them.
+- `src/data/site.ts`: company facts, `nav` (drives both header & footer + mobile menu), `turnstileSitekey`, `socials` (with inline SVG icon paths). The email address and WhatsApp number are deliberately NOT in this public repo or on any page, because spam bots harvest them. They are Worker secrets.
 - `src/data/holdings.ts`: `publicEquity`/`privateEquity` strategy + performance, and `publicHoldings`/`privateHoldings` arrays (typed `Holding`).
 - `src/data/businesses.ts`: the three homepage business arms.
 
@@ -36,6 +38,12 @@ Astro 7 (static output) + **Tailwind CSS v4** (via `@tailwindcss/vite`, no `tail
 - `src/layouts/BaseLayout.astro`: `<head>` (SEO, OG/Twitter meta, JSON-LD Organization, favicons), renders `Header` + `<slot>` + `Footer`. Accepts `title`/`description`/`image` props per page.
 - `src/components/Section.astro`: standard padded section; `bg` prop = `cream | tint | white | dark`.
 - `Hero.astro` (`size="lg|sm"`, named `actions` slot), `Header.astro`, `Footer.astro`, `BusinessPillars.astro`, `StatBand.astro` (performance bars), `HoldingCard.astro`, `CTASection.astro`.
+
+**Contact API** (`worker/`): a separate Cloudflare Worker, `agatisgroup-contact-api`, on the route `www.agatisgroup.com/api/*`.
+- `POST /api/contact` emails an enquiry; `POST /api/whatsapp` returns the WhatsApp link. Both check the origin, a per-IP rate limit, and a Turnstile token; the form also has a honeypot field (`website`).
+- Browser side: `src/lib/contact-api.ts`, used by `ContactForm.astro` and `WhatsAppDialog.astro` (opened by any `WhatsAppButton.astro`).
+- Secrets: `TURNSTILE_SECRET_KEY`, `CONTACT_TO` (must be a verified Email Routing address), `WHATSAPP_NUMBER`. Change one with `npx wrangler secret put NAME -c worker/wrangler.jsonc`. Never write their values into the repo.
+- Local: copy `worker/.dev.vars.example` to `worker/.dev.vars`, then run `dev` and `dev:api` together. Dev uses Cloudflare's Turnstile test keys and doesn't send real email.
 
 **Routing:** file-based in `src/pages`: `/`, `/investments`, `/investments/public-companies`, `/investments/private-companies`, `/contact`. The blog is an external Substack link (in `nav`).
 

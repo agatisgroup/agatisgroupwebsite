@@ -18,3 +18,7 @@ pnpm-debug.log*
 # macOS / Windows
 .DS_Store
 Thumbs.db
+
+# local Worker secrets and state
+.dev.vars
+.wrangler/

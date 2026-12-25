@@ -1,0 +1,19 @@
+---
+/**
+ * Opens WhatsAppDialog.astro, which fetches the number after a bot check. The
+ * number itself is never part of the page.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<button
+  type="button"
+  data-whatsapp
+  aria-haspopup="dialog"
+  class:list={["cursor-pointer", className]}
+>
+  <slot />
+</button>

@@ -8,6 +8,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "dev:api": "npx wrangler dev -c worker/wrangler.jsonc",
+    "deploy:api": "npx wrangler deploy -c worker/wrangler.jsonc",
     "astro": "astro"
   },
   "dependencies": {
