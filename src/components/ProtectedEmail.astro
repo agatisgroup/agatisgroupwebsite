@@ -1,0 +1,42 @@
+---
+/**
+ * Button that turns into a real mailto link once clicked. Until then the page
+ * holds only a scrambled address, so bots that read the HTML (or render the
+ * page without clicking) find nothing.
+ *
+ * Mark the element that should show the address with `data-email-text`.
+ */
+import { contact } from "../data/site";
+import { encodeEmail } from "../lib/email";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const encoded = encodeEmail(`${contact.emailUser}@${contact.emailDomain}`);
+---
+
+<button type="button" data-protected-email={encoded} class={className}>
+  <slot />
+</button>
+
+<script>
+  import { decodeEmail } from "../lib/email";
+
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-protected-email]")
+    .forEach((button) => {
+      button.addEventListener("click", () => {
+        const email = decodeEmail(button.dataset.protectedEmail!);
+        const link = document.createElement("a");
+        link.href = `mailto:${email}`;
+        link.className = button.className;
+        link.append(...button.childNodes);
+        const text = link.querySelector("[data-email-text]");
+        if (text) text.textContent = email;
+        button.replaceWith(link);
+        // Keeps keyboard position and lets screen readers announce the address
+        link.focus({ preventScroll: true });
+      });
+    });
+</script>

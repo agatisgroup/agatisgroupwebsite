@@ -24,7 +24,7 @@ Astro 7 (static output) + **Tailwind CSS v4** (via `@tailwindcss/vite`, no `tail
 
 **Content is data-driven.** All copy and portfolio data lives in `src/data/*.ts` as typed objects/arrays, rendered by presentational components. To change wording, holdings, nav, or contact details, edit `src/data`, not the markup.
 
-- `src/data/site.ts`: company facts, `nav` (drives both header & footer + mobile menu), `contact`, `socials` (with inline SVG icon paths).
+- `src/data/site.ts`: company facts, `nav` (drives both header & footer + mobile menu), `contact`, `socials` (with inline SVG icon paths). The email is stored in two parts and must only be rendered through `ProtectedEmail.astro` (click to reveal, scrambled in the HTML). Never put it in plain text, a `mailto:` in markup, or JSON-LD: spam bots harvest it.
 - `src/data/holdings.ts`: `publicEquity`/`privateEquity` strategy + performance, and `publicHoldings`/`privateHoldings` arrays (typed `Holding`).
 - `src/data/businesses.ts`: the three homepage business arms.
 

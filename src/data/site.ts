@@ -40,7 +40,10 @@ export const nav: NavItem[] = [
 ];
 
 export const contact = {
-  email: "reynaldi@agatisgroup.com",
+  // Kept in two parts because this repo is public and gets scraped too.
+  // Only render it through ProtectedEmail.astro, never as plain text.
+  emailUser: "reynaldi",
+  emailDomain: "agatisgroup.com",
   phone: "+62 851-7436-3307",
   phoneRaw: "+6285174363307",
   whatsapp: "https://wa.me/6285174363307",

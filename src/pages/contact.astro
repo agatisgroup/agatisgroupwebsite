@@ -2,13 +2,15 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 import Section from "../components/Section.astro";
+import ProtectedEmail from "../components/ProtectedEmail.astro";
 import { contact, socials } from "../data/site";
 
 const methods = [
   {
     label: "Email",
-    value: contact.email,
-    href: `mailto:${contact.email}`,
+    value: "Show email address",
+    // No href: rendered as a click-to-reveal ProtectedEmail
+    href: undefined,
     icon: "M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z",
     external: false,
   },
@@ -41,28 +43,35 @@ const methods = [
         <h2 class="mt-5 heading-lg">Direct lines.</h2>
         <div class="mt-8 space-y-4">
           {
-            methods.map((m) => (
-              <a
-                href={m.href}
-                target={m.external ? "_blank" : undefined}
-                rel={m.external ? "noopener noreferrer" : undefined}
-                class="group flex items-center gap-5 rounded-2xl border border-line bg-white p-5 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[var(--shadow-card-hover)]"
-              >
-                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-tint text-brand transition-colors group-hover:bg-brand group-hover:text-white">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
-                    <path d={m.icon} />
-                  </svg>
-                </span>
-                <span>
-                  <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
-                    {m.label}
+            methods.map((m) => {
+              const Tag = m.href ? "a" : ProtectedEmail;
+              return (
+                <Tag
+                  href={m.href}
+                  target={m.external ? "_blank" : undefined}
+                  rel={m.external ? "noopener noreferrer" : undefined}
+                  class="group flex w-full cursor-pointer items-center gap-4 rounded-2xl text-left sm:gap-5 border border-line bg-white p-5 shadow-[var(--shadow-card)] transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-0.5 hover:border-brand/30 hover:shadow-[var(--shadow-card-hover)]"
+                >
+                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-tint text-brand transition-colors group-hover:bg-brand group-hover:text-white">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+                      <path d={m.icon} />
+                    </svg>
                   </span>
-                  <span class="mt-1 block font-serif text-xl text-ink">
-                    {m.value}
+                  <span>
+                    <span class="block text-xs font-semibold uppercase tracking-[0.14em] text-ink-soft">
+                      {m.label}
+                    </span>
+                    <span
+                      class="mt-1 block font-serif text-base text-ink [overflow-wrap:anywhere] sm:text-xl"
+                      data-email-text={m.href ? undefined : ""}
+                    >
+                      {m.value}
+                      {!m.href && <noscript> (needs JavaScript)</noscript>}
+                    </span>
                   </span>
-                </span>
-              </a>
-            ))
+                </Tag>
+              );
+            })
           }
         </div>
 

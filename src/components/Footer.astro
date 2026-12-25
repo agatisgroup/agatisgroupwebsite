@@ -1,4 +1,5 @@
 ---
+import ProtectedEmail from "./ProtectedEmail.astro";
 import { site, nav, contact, socials } from "../data/site";
 const year = new Date().getFullYear();
 ---
@@ -60,12 +61,13 @@ const year = new Date().getFullYear();
         </h3>
         <ul class="mt-5 space-y-3 text-sm">
           <li>
-            <a
-              href={`mailto:${contact.email}`}
-              class="text-cream/75 transition-colors hover:text-white"
+            <ProtectedEmail
+              class="cursor-pointer text-cream/75 transition-colors hover:text-white"
             >
-              {contact.email}
-            </a>
+              <span data-email-text
+                >Show email address<noscript> (needs JavaScript)</noscript></span
+              >
+            </ProtectedEmail>
           </li>
           <li>
             <a
